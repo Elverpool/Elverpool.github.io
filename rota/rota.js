@@ -56,6 +56,11 @@ function mountTabs(id, attribute, label, orientation, { initial = 0, onSelect } 
   select(initial, false, 'initial');
   selectFromHash();
   window.addEventListener('hashchange', () => selectFromHash(true));
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link && link.hash && link.hash === location.hash) selectFromHash(true);
+  });
   return { select, count: panels.length };
 }
 
@@ -118,6 +123,7 @@ mountTabs('twin-points', 'place', 'Örnek fabrika alanları', 'horizontal', {
   onSelect(index, panel) { twin.dataset.place = panel.id; }
 });
 mountTabs('screen-tabs', 'screen', 'ROTA uygulama ekranları', 'horizontal');
+mountTabs('compare-tabs', 'case', 'Karşılaştırılacak üretim işi', 'horizontal');
 
 const mobile = window.matchMedia('(max-width: 720px)');
 const menu = document.querySelector('.menu-toggle');
