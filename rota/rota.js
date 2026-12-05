@@ -56,6 +56,7 @@ function mountTabs(id, attribute, label, orientation) {
 }
 
 mountTabs('flow-choices', 'step', 'Örnek paketin kayıtları', 'vertical');
+mountTabs('twin-points', 'place', 'Örnek fabrika alanları', 'horizontal');
 mountTabs('screen-tabs', 'screen', 'ROTA uygulama ekranları', 'horizontal');
 
 const mobile = window.matchMedia('(max-width: 680px)');

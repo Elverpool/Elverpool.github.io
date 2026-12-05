@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ROTA ürün sunumu | EPS üretiminde izlenebilirlik</title>
-  <meta name="description" content="Beş slaytta ROTA. Üretim planından paket etiketine, kalite incelemesine ve fabrika pilotuna kısa bir ürün turu.">
+  <title>ROTA ürün sunumu | EPS üretimi, izlenebilirlik ve dijital ikiz</title>
+  <meta name="description" content="Yedi slaytta ROTA. Saha numarası, çift yönlü izlenebilirlik, kalite kararları, dijital ikiz ve fabrika pilotunda ölçülebilecek sonuçlar.">
   <link rel="canonical" href="https://borasenel.me/rota/sunum/">
   <link rel="icon" href="../assets/ikon.png"><link rel="stylesheet" href="../rota.css"><link rel="stylesheet" href="sunum.css">
   <script defer src="sunum.js"></script>
@@ -13,25 +13,37 @@
   <header class="deck-head"><a class="brand" href="../" aria-label="ROTA ürün sayfası"><img src="../assets/rota.png" width="370" height="89" alt="ROTA"></a><a class="return" href="../#kaynaklar">Ürün sayfasına dön</a></header>
   <main id="slaytlar" aria-label="ROTA ürün sunumu">
     <article class="slide cover" id="s1" aria-labelledby="t1">
-      <div class="slide-text"><p class="kicker">EPS üretim yazılımı</p><h1 id="t1">Bir paketin üretim geçmişi</h1><p>ROTA, fabrikadan çıkan paketi üretildiği bloğa, kullanılan malzemeye ve teslim edildiği müşteriye bağlar.</p></div>
+      <div class="slide-text"><p class="kicker">EPS fabrikaları için ROTA</p><h1 id="t1">Bu paket hangi vardiyada üretildi?</h1><p>Yanıtı bulmak için silo defterini, kesim tablosunu ve sevk fişini ayrı ayrı aramak zaman alır. ROTA, hammadde kabulünden teslimata kadar ekiplerin tuttuğu kayıtları birbirine bağlar.</p></div>
       <img class="cover-image" src="../assets/eps-paketi-kucuk.webp" width="800" height="600" alt="Temsili EPS levha paketi">
     </article>
     <article class="slide" id="s2" aria-labelledby="t2">
-      <h2 id="t2">Siparişten iş emrine</h2><p class="slide-lead">Planlama ekibi ürün reçetesini ve kullanılabilir stoğu birlikte görür. Hazır bloklar varsa yeni üretim ihtiyacı azalır.</p>
-      <figure class="slide-exhibit"><img src="../assets/is-emirleri.webp" width="1740" height="611" alt="İş emirleri ekranından örnek plan"><figcaption>Örnek plan, 640 levha için şişirme, bloklama ve kesim hedeflerini gösteriyor. <a href="../assets/is-emirleri.webp">Görseli büyüt</a></figcaption></figure>
+      <h2 id="t2">Sipariş vardiyaya nasıl ulaşır?</h2><p class="slide-lead">Planlamacı reçete ve stoka göre eksik miktar için iş emri açar. Şişirme operatörü kaynak lotu siloya bağlar. Bloklama, kesim ve paketleme ekipleri sırayla aynı üretimi devralır.</p>
+      <figure class="slide-exhibit"><img src="../assets/is-emirleri.webp" width="1740" height="611" alt="İş emirleri ekranından örnek üretim planı"><figcaption>Demo kaydında 640 levhalık ihtiyaç, şişirme, bloklama ve kesim işlerine ayrılıyor. <a href="../assets/is-emirleri.webp">Görseli büyüt</a></figcaption></figure>
     </article>
     <article class="slide dark-slide" id="s3" aria-labelledby="t3">
-      <h2 id="t3">Etiketten hammaddeye</h2><p class="slide-lead">Müşteri bir pakette sorun bildirdiğinde kalite sorumlusu etiketi okutur. Aynı lotu kullanan diğer blokları da inceleyebilir.</p>
-      <dl class="trace-exhibit"><div><dt>Paket etiketi</dt><dd>BLK_29JNSGU-P0001</dd></div><div><dt>Kaynak blok</dt><dd>BLK_29JNSGU</dd></div><div><dt>Şişirme ve malzeme</dt><dd>Silo 03 / LOT-DEMO-07</dd></div></dl>
+      <h2 id="t3">Sahada 101, kayıtta kalıcı bir blok kodu</h2><p class="slide-lead">Operatörün bloğa yazdığı 101 uzaktan okunur. Bu kısa numara tekrar kullanılabilir. Geçmişi koruyan kalıcı kod, kesilen her paketin QR etiketini doğru bloğa bağlar.</p>
+      <dl class="trace-exhibit"><div><dt>Blok üzerindeki numara</dt><dd>101</dd></div><div><dt>Kalıcı blok kodu</dt><dd>BLK_29JNSGU</dd></div><div><dt>Örnek paket etiketi</dt><dd>BLK_29JNSGU-P0001</dd></div></dl>
       <p class="slide-note">Örnek kaydı ürün sayfasında <a href="../#adim-paket">adım adım inceleyin</a>.</p>
     </article>
     <article class="slide" id="s4" aria-labelledby="t4">
-      <h2 id="t4">Hangi işler bekliyor?</h2><p class="slide-lead">Yönetim o an bekleyen blokları ve stok riskini görür. Fire ve duruşları seçtiği dönem için inceler.</p>
-      <figure class="slide-exhibit"><img src="../assets/yonetim.webp" width="1740" height="711" alt="Örnek kayıtlara dayalı üretim ve stok kontrolü ekranı"><figcaption>Demo ekranı. Göstergelerin hesabı girilen miktarlara ve tanımlı üretim hedeflerine bağlıdır. <a href="../assets/yonetim.webp">Görseli büyüt</a></figcaption></figure>
+      <h2 id="t4">Bir kalite şikâyeti iki yönde incelenir.</h2><p class="slide-lead">Müşteri yoğunluk farkı bildirdiğinde, kalite sorumlusu önce paketin kaynağını bulur. Sonra aynı malzemeden üretilen diğer blokları ve bunların nereye gönderildiğini inceler.</p>
+      <dl class="case-steps">
+        <div><dt>Geriye doğru</dt><dd>Paketin QR kodundan bloğa, kaynak siloya, hammadde partisine ve tedarikçiye ulaşılır.</dd></div>
+        <div><dt>İleriye doğru</dt><dd>Hammadde partisinden ilgili bloklar bulunur. Her bloktan çıkan paketler sipariş ve sevkiyat kayıtlarıyla eşleştirilir.</dd></div>
+        <div><dt>Kalite kararı</dt><dd>Şüpheli blok beklemeye alınır. Yetkili kişi serbest bıraktığında işlem zamanı, kişi ve kararın gerekçesi geçmişte görünür.</dd></div>
+      </dl>
     </article>
-    <article class="slide last" id="s5" aria-labelledby="t5">
-      <div><p class="kicker">Fabrika pilotu</p><h2 id="t5">Bir vardiyayla başlayın.</h2><p class="slide-lead">Bir ürün ailesi seçin ve gerçek iş akışınızda kayıtların fiziksel ürünle eşleşmesini değerlendirin.</p></div>
-      <div class="pilot"><dl><div><dt>Üretim</dt><dd>Vardiya sonunda sağlam levha ve paket sayısını fiziksel sayımla karşılaştırın.</dd></div><div><dt>İzlenebilirlik</dt><dd>Rastgele bir paketin kaynak lotunu bulma süresini ölçün.</dd></div><div><dt>Sevkiyat</dt><dd>Seçilen paketin doğru siparişe ve teslim kaydına bağlandığını kontrol edin.</dd></div></dl><a class="btn" href="mailto:borasenel379@gmail.com?subject=ROTA%20pilot%20g%C3%B6r%C3%BC%C5%9Fmesi">Pilot görüşmesi iste</a></div>
+    <article class="slide twin-slide" id="s5" aria-labelledby="t5">
+      <div><p class="kicker">Dijital ikiz</p><h2 id="t5">Üretim kayıtlarını fabrika üzerinde görün.</h2><p class="slide-lead">Yönetici üç boyutlu görünümde bir siloyu seçip malzemenin dinlenme durumuna, bir bloğu seçip saha numarasına ve yoğunluğuna bakabilir. İş emri filtresi ilgili işleri gösterir.</p></div>
+      <figure class="slide-exhibit"><img src="../assets/ornek-fabrika.webp" width="1200" height="690" alt="Siloları, blokları ve kesim tezgâhını gösteren temsili fabrika yerleşimi"><figcaption>Temsili yerleşim. Üründeki görünüm ROTA’ya girilen operasyon kayıtlarıyla güncellenir. <a href="../#dijital-ikiz">Üç örnek kaydı aç</a></figcaption></figure>
+    </article>
+    <article class="slide" id="s6" aria-labelledby="t6">
+      <h2 id="t6">Vardiyanın kaybını ne açıklıyor?</h2><p class="slide-lead">PAB raporları makine ve vardiya bazında duruşu, fireyi ve nedenlerini gösterir. OEE hesabında çalışılan süre, üretim hızı ve sağlam ürün oranı birlikte değerlendirilir.</p>
+      <figure class="slide-exhibit"><img src="../assets/yonetim.webp" width="1740" height="711" alt="Örnek üretim ve stok kontrolü ekranında fire ve duruş kayıtları"><figcaption>Demo ekranında açık işler ile seçilen dönemin kayıpları birlikte incelenebilir. <a href="../assets/yonetim.webp">Görseli büyüt</a></figcaption></figure>
+    </article>
+    <article class="slide last" id="s7" aria-labelledby="t7">
+      <div><p class="kicker">Fabrika pilotu ve yatırım</p><h2 id="t7">Getiriyi kendi fabrikanızda ölçün.</h2><p class="slide-lead">Bir ürün ailesi seçin. Pilot öncesi değerleri kaydedin, ardından benzer vardiyaları karşılaştırın.</p></div>
+      <div class="pilot"><dl><div><dt>İz sürme süresi</dt><dd>Rastgele bir paketin hammadde lotunu bulmak kaç dakika sürüyor?</dd></div><div><dt>Kayıplar</dt><dd>Aynı ürün için duruş dakikası ve fire miktarı iki dönemde nasıl değişti?</dd></div><div><dt>Geri dönüş senaryosu</dt><dd>Kendi maliyetlerinizle duruşu ve fireyi paraya çevirin. Geri kazanım varsayımı değiştiğinde tahmini geri ödeme süresini karşılaştırın.</dd></div></dl><a class="btn" href="mailto:borasenel379@gmail.com?subject=ROTA%20pilot%20g%C3%B6r%C3%BC%C5%9Fmesi">Pilot görüşmesi iste</a></div>
     </article>
   </main>
   <nav class="deck-controls" aria-label="Sunum denetimleri" hidden>

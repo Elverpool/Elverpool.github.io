@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8faf8">
   <title>ROTA | EPS üretim yönetimi ve izlenebilirlik</title>
-  <meta name="description" content="EPS fabrikaları için üretim yönetimi. ROTA ile paketten hammadde lotuna dönün, stokları ve iş emirlerini izleyin. Örnek kaydı ve uygulama ekranlarını inceleyin.">
+  <meta name="description" content="EPS üreticileri için ROTA. Saha numarasından bloğa, paket QR kodundan hammadde lotuna ulaşın. Dijital ikizde işleri görün, vardiyanın fire ve duruşlarını inceleyin.">
   <link rel="canonical" href="https://borasenel.me/rota/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="ROTA | Bir paketin izini sürün.">
-  <meta property="og:description" content="EPS üretiminde hammaddeyi, bloğu ve sevkiyatı aynı kayıt üzerinden takip edin.">
+  <meta property="og:title" content="ROTA | Hammaddeden sevkiyata EPS üretimi">
+  <meta property="og:description" content="Sahadaki bloğu, paketin etiketini ve vardiya kayıtlarını bir araya getiren EPS üretim yazılımını keşfedin.">
   <meta property="og:url" content="https://borasenel.me/rota/">
   <meta property="og:image" content="https://borasenel.me/rota/assets/paylasim.jpg">
   <meta property="og:image:alt" content="ROTA ve örnek bir EPS levha paketi">
@@ -26,7 +26,7 @@
     <div class="wrap mast-inner">
       <a class="brand" href="#bas" aria-label="ROTA ana sayfa"><img src="./assets/rota.png" width="370" height="89" alt="ROTA"></a>
       <nav class="site-nav" id="site-nav" aria-label="Ana gezinme">
-        <a href="#akis">Üretim akışı</a><a href="#ekranlar">Ekranlar</a><a href="#kaynaklar">Kaynaklar</a>
+        <a href="#akis">Üretim akışı</a><a href="#dijital-ikiz">Dijital ikiz</a><a href="#ekranlar">Ekranlar</a><a href="#kaynaklar">Kaynaklar</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-small" href="#iletisim">Demo talep et</a>
@@ -37,12 +37,12 @@
   <main id="icerik">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">EPS üretim yazılımı</p>
-        <h1 id="hero-title">Bir paketin<br><em>izini sürün.</em></h1>
-        <p class="hero-lead">Hangi bloktan kesildi, hangi hammadde kullanıldı, hangi müşteriye gitti? ROTA bu üç soruyu paketin üzerindeki tek kodla yanıtlar.</p>
+        <p class="kicker">EPS fabrikaları için üretim yazılımı</p>
+        <h1 id="hero-title">Hammaddeden<br><em>sevkiyata.</em></h1>
+        <p class="hero-lead">ROTA, EPS blok ve levha üreten fabrikalarda her vardiyanın işini aynı üretim kaydına bağlar. Bir paket için hangi hammaddenin kullanıldığını, kesimde ne kadar fire çıktığını ve paketin kime teslim edildiğini görebilirsiniz.</p>
         <div class="hero-actions">
           <a class="btn" href="#akis">Örnek paketi incele</a>
-          <a class="text-action" href="#ekranlar">Uygulamayı gör</a>
+          <a class="text-action" href="#dijital-ikiz">Dijital ikizi keşfet</a>
         </div>
       </div>
       <figure class="hero-photo">
@@ -61,7 +61,7 @@
       <div class="wrap">
         <div class="section-head flow-head">
           <div><p class="kicker">Üretim akışı</p><h2 id="flow-title">Bu paket nereden geldi?</h2></div>
-          <p>Bir müşteri paketiyle ilgili soru sorduğunda, kalite ekibi aynı kayıttan üretime ve teslimata ulaşır.</p>
+          <p>Şikâyet geldiğinde etiketten geriye gidip kaynak siloyu ve hammadde partisini bulun. Şüphe bir partide başladıysa ileriye gidip o malzemeden üretilen blokları, paketleri ve bunların sevkiyatlarını inceleyin.</p>
         </div>
         <div class="flow-body">
           <div class="flow-choices" id="flow-choices">
@@ -77,7 +77,7 @@
               <dl><div><dt>Paket kodu</dt><dd class="mono">BLK_29JNSGU-P0001</dd></div><div><dt>İçerik</dt><dd>20 beyaz EPS levha</dd></div><div><dt>Kaynak blok</dt><dd class="mono">BLK_29JNSGU</dd></div></dl>
             </article>
             <article class="flow-panel" id="adim-blok">
-              <h3>Kesilen blok</h3><p>Sahadaki blok numarası yeniden kullanılabilir. Kalıcı blok kodu, kesim ve fire kaydını doğru üretimle eşleştirir.</p>
+              <h3>Kesilen blok</h3><p>Operatör bloğun üzerine 101 yazar. Kesimci bu numarayı uzaktan okur. Numara ileride başka bir bloğa verilse de bu üretimin geçmişi kendi kalıcı blok kodunda saklanır.</p>
               <dl><div><dt>Kalıcı blok kodu</dt><dd class="mono">BLK_29JNSGU</dd></div><div><dt>Saha numarası</dt><dd>101</dd></div><div><dt>Kesim sonucu</dt><dd>100 sağlam levha · 2 fire</dd></div></dl>
             </article>
             <article class="flow-panel" id="adim-lot">
@@ -93,12 +93,57 @@
       </div>
     </section>
 
+    <section class="twin band" id="dijital-ikiz" aria-labelledby="twin-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">Dijital ikiz</p><h2 id="twin-title">Fabrikanın neresinde hangi iş var?</h2></div>
+          <p>Yönetici, üç boyutlu fabrika görünümünde iş emrine göre filtreleme yapabilir, bir siloyu ya da kesilmemiş bir bloğu seçip kaydını açabilir. Görünüm, ekipler ROTA’ya işlem girdikçe güncellenir.</p>
+        </div>
+        <div class="twin-layout">
+          <figure class="twin-map">
+            <div class="twin-drawing">
+              <img src="./assets/ornek-fabrika.webp" width="1200" height="690" loading="lazy" alt="Örnek EPS tesisinin üç boyutlu çizimi. Silolar solda, kesilmemiş bloklar sağda, kesim tezgâhı öndedir.">
+              <div class="twin-points" id="twin-points">
+                <a class="point-silo" href="#ikiz-silo" data-place="ikiz-silo">Silo</a>
+                <a class="point-block" href="#ikiz-blok" data-place="ikiz-blok">Blok</a>
+                <a class="point-cut" href="#ikiz-kesim" data-place="ikiz-kesim">Kesim</a>
+              </div>
+            </div>
+            <figcaption>Görseldeki bir alanı seçerek örnek kaydı inceleyin. Yerleşim ve veriler tanıtım için hazırlanmıştır.</figcaption>
+          </figure>
+          <div class="twin-records">
+            <article class="twin-record" id="ikiz-silo">
+              <p class="kicker">Örnek silo kaydı</p><h3>Malzeme hazır mı?</h3>
+              <p>Siloyu seçen yönetici, içindeki malzemenin hangi partiden geldiğini ve dinlenme durumunu görür.</p>
+              <dl><div><dt>Silo</dt><dd>03</dd></div><div><dt>Hammadde partisi</dt><dd class="mono">LOT-DEMO-07</dd></div><div><dt>Durum</dt><dd>Dinleniyor</dd></div></dl>
+            </article>
+            <article class="twin-record" id="ikiz-blok">
+              <p class="kicker">Örnek blok kaydı</p><h3>Hangi blok kesimi bekliyor?</h3>
+              <p>Kesilmemiş bloğun saha numarası, kalıcı kodu ve üretimde kaydedilen yoğunluğu aynı kartta görünür.</p>
+              <dl><div><dt>Saha numarası</dt><dd>108</dd></div><div><dt>Kalıcı blok kodu</dt><dd class="mono">BLK_DEMO108</dd></div><div><dt>Yoğunluk</dt><dd>16 kg/m³</dd></div></dl>
+            </article>
+            <article class="twin-record" id="ikiz-kesim">
+              <p class="kicker">Örnek iş emri</p><h3>Kesimde hangi iş var?</h3>
+              <p>Seçilen iş emrinin istasyonu, hedefi ve kaydedilen ilerlemesi birlikte görülür. Vardiya değişirken sıradaki ekip işi buradan takip edebilir.</p>
+              <dl><div><dt>İstasyon</dt><dd>Kesim 01</dd></div><div><dt>Hedef</dt><dd>160 levha</dd></div><div><dt>Tamamlanan</dt><dd>80 levha</dd></div></dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="work wrap" aria-labelledby="work-title">
-      <div class="section-head"><div><p class="kicker">Fabrikada kullanım</p><h2 id="work-title">Vardiyada kim neyi görür?</h2></div></div>
+      <div class="section-head">
+        <div><p class="kicker">Fabrikada kullanım</p><h2 id="work-title">Hangi ekip neyi kaydeder?</h2></div>
+        <p>Lot numarası kâğıtta, kesim sayısı Excel’de, bekletme nedeni önceki vardiyada kaldığında bir bloğun geçmişini toplamak zaman alır. ROTA’da her çalışan kendi ekranında işlemi kaydeder ve sıradaki ekip o kayıttan devam eder.</p>
+      </div>
       <div class="roles">
-        <article><h3>Planlama</h3><p>Sipariş adedini reçeteyle karşılaştırır. Hazır blokları ve silodaki malzemeyi hesaba katarak şişirme, bloklama ve kesim için iş emri açar.</p></article>
-        <article><h3>Üretim ve kalite</h3><p>Operatör gerçekleşen miktarı, duruşu ve fire nedenini girer. Kalite sorumlusu şüpheli bloğu beklemeye alır ve kararını gerekçesiyle kaydeder.</p></article>
-        <article><h3>Sevkiyat ve yönetim</h3><p>Sevkiyatçı çıkacak paketleri kodlarından seçer. Yönetim hangi işin geciktiğini, hangi ürünün sevke hazır olduğunu ve firenin nerede oluştuğunu görür.</p></article>
+        <article><h3>Planlama ve hammadde</h3><p>Planlamacı siparişi reçete ve mevcut stokla karşılaştırıp eksik üretim için iş emri açar. Hammadde sorumlusu gelen malzemeyi tedarikçisi, parti numarası ve miktarıyla kaydeder.</p></article>
+        <article><h3>Şişirme ve bloklama</h3><p>Şişirme operatörü malzemeyi doldurduğu siloyu seçer. Bloklama operatörü hazır siloyu kullanır, yoğunluğu girer ve kısa saha numarasını bloğa yazar. ROTA bu numarayı kalıcı blok koduyla eşleştirir.</p></article>
+        <article><h3>Kesim ve paketleme</h3><p>Kesimci bloğu seçer, sağlam levhaları, fireyi ve duruş nedenini girer. Paketleme operatörü çıkan levhaları sayar ve her fiziksel paket için ayrı bir QR kodlu etiket basar.</p></article>
+        <article><h3>Kalite ve denetim</h3><p>Kalite sorumlusu yoğunluğu şüpheli bloğu beklemeye alır. İnceleme tamamlandığında denetçi kimin, ne zaman, hangi gerekçeyle ürünü serbest bıraktığını görebilir.</p></article>
+        <article><h3>Sevkiyat</h3><p>Sevkiyatçı paketin QR kodunu okutup ilgili siparişe yükler. Sonradan aynı etiketten siparişi, teslim noktasını ve teslimat durumunu bulabilir.</p></article>
+        <article><h3>Üretim yönetimi</h3><p>Yönetici açık işlere, gecikmelere ve stok riskine bakar. Ekiplerin kaydettiği duruşları ve fire nedenlerini inceleyerek hangi istasyona öncelik vereceğine karar verir.</p></article>
       </div>
     </section>
 
@@ -133,11 +178,23 @@
       </div>
     </section>
 
+    <section class="performance wrap" id="performans" aria-labelledby="performance-title">
+      <div class="section-head">
+        <div><p class="kicker">Performans ve yatırım</p><h2 id="performance-title">Bu vardiyada kayıp nerede oluştu?</h2></div>
+        <p>Kesim hedefi kaçtıysa, makinenin durduğu süreyle fireye ayrılan levhalar farklı şeyler anlatır. Yönetim ikisini de aynı dönemin üretim kayıtlarından inceleyebilir.</p>
+      </div>
+      <dl class="report-rows">
+        <div><dt>Vardiya ve makine raporları <span>PAB</span></dt><dd>Hangi makinede kaç dakika duruş yaşandı? Hangi vardiyada ne kadar sağlam ürün ve fire çıktı? Ekip, kayıp nedenlerini karşılaştırıp önce hangi sorunu inceleyeceğini seçer.</dd></div>
+        <div><dt>Toplam ekipman etkinliği <span>OEE</span></dt><dd>Makinenin kullanılabildiği süre, hedef hızına ne kadar yaklaştığı ve sağlam ürün oranı birlikte değerlendirilir. Hedef hız için fabrikanın kendi üretim standardı kullanılır.</dd></div>
+        <div><dt>Yatırımın geri dönüşü <span>ROI</span></dt><dd>İşletme duruş saatinin ve fireye çıkan malzemenin maliyetini girer. Bu kaybın ne kadarını azaltabileceğine ilişkin varsayımını değiştirerek olası geri ödeme süresini karşılaştırır.</dd></div>
+      </dl>
+    </section>
+
     <section class="resources wrap" id="kaynaklar" aria-labelledby="resources-title">
       <div class="resource-intro"><p class="kicker">Kaynaklar</p><h2 id="resources-title">ROTA’yı ekibinizle paylaşın.</h2></div>
       <div class="resource-list">
-        <a class="resource" href="./belgeler/rota-urun-ozeti.pdf" download><span class="resource-format">PDF</span><span><strong>Ürün özeti</strong><small>Üretim akışı, görevler ve pilot kapsamı · 2 sayfa</small></span><span class="link-cue">İndir</span></a>
-        <a class="resource" href="./sunum/"><span class="resource-format">WEB</span><span><strong>Kısa ürün sunumu</strong><small>Toplantıda adım adım gösterim · 5 slayt</small></span><span class="link-cue">Aç</span></a>
+        <a class="resource" href="./belgeler/rota-urun-ozeti.pdf" download><span class="resource-format">PDF</span><span><strong>Ürün özeti</strong><small>Saha numarası, dijital ikiz ve pilotta ölçülecek sonuçlar · 3 sayfa</small></span><span class="link-cue">İndir</span></a>
+        <a class="resource" href="./sunum/"><span class="resource-format">WEB</span><span><strong>Kısa ürün sunumu</strong><small>Vardiyadaki bir kayıttan kalite ve yatırım kararına · 7 slayt</small></span><span class="link-cue">Aç</span></a>
       </div>
     </section>
     <section class="contact" id="iletisim" aria-labelledby="contact-title">

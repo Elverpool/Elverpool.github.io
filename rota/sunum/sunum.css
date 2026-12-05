@@ -22,6 +22,12 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#edf2f1}
 .trace-exhibit{display:grid;grid-template-columns:1.2fr 1fr 1.25fr;border-block:1px solid #6a898b;margin-top:clamp(1.5rem,4vw,3rem);padding-block:1.6rem;gap:1.2rem}
 .trace-exhibit dt{color:#c2dcd9;font-size:1rem}
 .trace-exhibit dd{font-family:var(--mono);font-size:clamp(1rem,1.6vw,1.45rem);margin-top:.35rem}
+.case-steps{margin-top:1.35rem;border-top:1px solid var(--line)}
+.case-steps>div{display:grid;grid-template-columns:minmax(8rem,.55fr) 1.45fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.case-steps dt{font-weight:650;color:var(--teal)}
+.twin-slide{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(1.5rem,3.2vw,3.2rem);align-items:center}
+.twin-slide h2{margin-top:.7rem}
+.twin-slide .slide-exhibit{margin:0}
 .last{align-items:center;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5.5rem);padding:clamp(1.8rem,4vw,4rem)}
 .last h2{margin-top:.85rem}
 .pilot dl>div{padding:.8rem 0;border-top:1px solid var(--line)}
@@ -43,6 +49,8 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#edf2f1}
   .slide-exhibit img{width:100%;height:auto;max-height:none}
   .slide-exhibit figcaption{font-size:.88rem}
   .trace-exhibit{grid-template-columns:1fr;gap:.7rem;padding-block:1rem}
+  .twin-slide,.case-steps>div{grid-template-columns:1fr}
+  .case-steps>div{gap:.25rem}
   .last{padding:1.4rem;gap:1rem}
 }
 @media print{
@@ -50,6 +58,6 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#edf2f1}
   .deck-head,.deck-controls{display:none!important}
   body,main{display:block;width:100%;margin:0}
   main .slide,main .slide[hidden]{display:flex!important;min-height:175mm;break-after:page;margin:0!important}
-  main .cover,main .cover[hidden],main .last,main .last[hidden]{display:grid!important}
+  main .cover,main .cover[hidden],main .last,main .last[hidden],main .twin-slide,main .twin-slide[hidden]{display:grid!important}
   .cover-image{height:175mm}.slide:last-child{break-after:auto}
 }
