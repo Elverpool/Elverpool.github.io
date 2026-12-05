@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf8">
+  <title>ROTA | EPS üretim yönetimi ve izlenebilirlik</title>
+  <meta name="description" content="EPS fabrikaları için üretim yönetimi. ROTA ile paketten hammadde lotuna dönün, stokları ve iş emirlerini izleyin. Örnek kaydı ve uygulama ekranlarını inceleyin.">
+  <link rel="canonical" href="https://borasenel.me/rota/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="ROTA | Bir paketin izini sürün.">
+  <meta property="og:description" content="EPS üretiminde hammaddeyi, bloğu ve sevkiyatı aynı kayıt üzerinden takip edin.">
+  <meta property="og:url" content="https://borasenel.me/rota/">
+  <meta property="og:image" content="https://borasenel.me/rota/assets/paylasim.jpg">
+  <meta property="og:image:alt" content="ROTA ve örnek bir EPS levha paketi">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="./assets/ikon.png">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/inter-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="./rota.css">
+  <script src="./rota.js" defer></script>
+</head>
+<body id="bas">
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#bas" aria-label="ROTA ana sayfa"><img src="./assets/rota.png" width="370" height="89" alt="ROTA"></a>
+      <nav class="site-nav" id="site-nav" aria-label="Ana gezinme">
+        <a href="#akis">Üretim akışı</a><a href="#ekranlar">Ekranlar</a><a href="#kaynaklar">Kaynaklar</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-small" href="#iletisim">Demo talep et</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menü</button>
+      </div>
+    </div>
+  </header>
+  <main id="icerik">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">EPS üretim yazılımı</p>
+        <h1 id="hero-title">Bir paketin<br><em>izini sürün.</em></h1>
+        <p class="hero-lead">Hangi bloktan kesildi, hangi hammadde kullanıldı, hangi müşteriye gitti? ROTA bu üç soruyu paketin üzerindeki tek kodla yanıtlar.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#akis">Örnek paketi incele</a>
+          <a class="text-action" href="#ekranlar">Uygulamayı gör</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <picture>
+          <source media="(max-width: 740px)" srcset="./assets/eps-paketi-kucuk.webp">
+          <img src="./assets/eps-paketi.webp" width="1440" height="1080" fetchpriority="high" alt="Turuncu bantla sarılmış beyaz EPS levhalarının temsili görseli">
+        </picture>
+        <figcaption class="package-tag">
+          <img src="./assets/ornek-paket-qr.png" width="54" height="54" alt="">
+          <span><small>Örnek paket etiketi</small><b>BLK_29JNSGU-P0001</b></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="akis" class="flow band" aria-labelledby="flow-title">
+      <div class="wrap">
+        <div class="section-head flow-head">
+          <div><p class="kicker">Üretim akışı</p><h2 id="flow-title">Bu paket nereden geldi?</h2></div>
+          <p>Bir müşteri paketiyle ilgili soru sorduğunda, kalite ekibi aynı kayıttan üretime ve teslimata ulaşır.</p>
+        </div>
+        <div class="flow-body">
+          <div class="flow-choices" id="flow-choices">
+            <a href="#adim-paket" data-step="adim-paket"><span class="step-symbol" aria-hidden="true"></span>Paket ve etiket</a>
+            <a href="#adim-blok" data-step="adim-blok"><span class="step-symbol" aria-hidden="true"></span>Blok ve kesim</a>
+            <a href="#adim-lot" data-step="adim-lot"><span class="step-symbol" aria-hidden="true"></span>Silo ve hammadde</a>
+            <a href="#adim-sevk" data-step="adim-sevk"><span class="step-symbol" aria-hidden="true"></span>Sevkiyat ve teslim</a>
+          </div>
+          <div class="receipt">
+            <div class="receipt-head"><span>Örnek üretim kaydı</span><span class="data-tag">Demo veri</span></div>
+            <article class="flow-panel" id="adim-paket">
+              <h3>Paket etiketi</h3><p>Her fiziksel paketin kendi QR kodu vardır. Bu etiket, kesimde oluşan levhaları ait oldukları bloğa bağlar.</p>
+              <dl><div><dt>Paket kodu</dt><dd class="mono">BLK_29JNSGU-P0001</dd></div><div><dt>İçerik</dt><dd>20 beyaz EPS levha</dd></div><div><dt>Kaynak blok</dt><dd class="mono">BLK_29JNSGU</dd></div></dl>
+            </article>
+            <article class="flow-panel" id="adim-blok">
+              <h3>Kesilen blok</h3><p>Sahadaki blok numarası yeniden kullanılabilir. Kalıcı blok kodu, kesim ve fire kaydını doğru üretimle eşleştirir.</p>
+              <dl><div><dt>Kalıcı blok kodu</dt><dd class="mono">BLK_29JNSGU</dd></div><div><dt>Saha numarası</dt><dd>101</dd></div><div><dt>Kesim sonucu</dt><dd>100 sağlam levha · 2 fire</dd></div></dl>
+            </article>
+            <article class="flow-panel" id="adim-lot">
+              <h3>Malzeme kaynağı</h3><p>Kalite ekibi bloğun beslendiği siloyu, şişirme çevrimini ve hammadde partisini görür. Aynı partiyi kullanan diğer blokları da araştırabilir.</p>
+              <dl><div><dt>Hammadde lotu</dt><dd class="mono">LOT-DEMO-07</dd></div><div><dt>Kaynak silo</dt><dd>Örnek silo 03</dd></div><div><dt>İşlem</dt><dd>Birinci şişirme çevrimi</dd></div></dl>
+            </article>
+            <article class="flow-panel" id="adim-sevk">
+              <h3>Teslim edilen paket</h3><p>Sevkiyat ekibi paketi okutarak yüklemeye ekler. Paket kodu, hangi siparişe ayrıldığını ve teslim durumunu gösterir.</p>
+              <dl><div><dt>Sevkiyat</dt><dd class="mono">SEVK-DEMO-04</dd></div><div><dt>Teslimat noktası</dt><dd>Örnek müşteri deposu</dd></div><div><dt>Durum</dt><dd>Teslim edildi</dd></div></dl>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work wrap" aria-labelledby="work-title">
+      <div class="section-head"><div><p class="kicker">Fabrikada kullanım</p><h2 id="work-title">Vardiyada kim neyi görür?</h2></div></div>
+      <div class="roles">
+        <article><h3>Planlama</h3><p>Sipariş adedini reçeteyle karşılaştırır. Hazır blokları ve silodaki malzemeyi hesaba katarak şişirme, bloklama ve kesim için iş emri açar.</p></article>
+        <article><h3>Üretim ve kalite</h3><p>Operatör gerçekleşen miktarı, duruşu ve fire nedenini girer. Kalite sorumlusu şüpheli bloğu beklemeye alır ve kararını gerekçesiyle kaydeder.</p></article>
+        <article><h3>Sevkiyat ve yönetim</h3><p>Sevkiyatçı çıkacak paketleri kodlarından seçer. Yönetim hangi işin geciktiğini, hangi ürünün sevke hazır olduğunu ve firenin nerede oluştuğunu görür.</p></article>
+      </div>
+    </section>
+
+    <section class="gallery band" id="ekranlar" aria-labelledby="screens-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="kicker">Ürünün içinden</p><h2 id="screens-title">Uygulama ekranları</h2></div>
+          <p>ROTA’nın çalışan demo sürümünden seçilmiş ekran kesitleri. Görünen adlar, miktarlar ve kodlar örnektir.</p>
+        </div>
+        <div class="screen-tabs" id="screen-tabs">
+          <a href="#ekran-iz" data-screen="ekran-iz">İzlenebilirlik</a>
+          <a href="#ekran-plan" data-screen="ekran-plan">İş emirleri</a>
+          <a href="#ekran-silo" data-screen="ekran-silo">Silo takibi</a>
+          <a href="#ekran-yonetim" data-screen="ekran-yonetim">Yönetici özeti</a>
+        </div>
+        <figure class="screen-panel" id="ekran-iz">
+          <a class="screen-shot" href="./assets/izlenebilirlik.webp" data-zoom="Blok kartı"><img src="./assets/izlenebilirlik.webp" width="1740" height="620" loading="lazy" alt="Örnek blok kartında saha numarası, kalıcı blok kodu ve ölçü kayıtları"></a>
+          <figcaption><span><strong>Blok kartı</strong> Saha numarasından reçeteye, yoğunluğa ve üretim durumuna ulaşılır.</span><a href="./assets/izlenebilirlik.webp" data-zoom="Blok kartı">Büyüt</a></figcaption>
+        </figure>
+        <figure class="screen-panel" id="ekran-plan">
+          <a class="screen-shot" href="./assets/is-emirleri.webp" data-zoom="Üretim planı"><img src="./assets/is-emirleri.webp" width="1740" height="611" loading="lazy" alt="Bir üretim planında hedef levha adedi, kullanılan stok ve açılan üç iş emri"></a>
+          <figcaption><span><strong>Üretim planı</strong> Hedef adet, planlama anındaki stok ve açılan işler yan yana görülür.</span><a href="./assets/is-emirleri.webp" data-zoom="Üretim planı">Büyüt</a></figcaption>
+        </figure>
+        <figure class="screen-panel" id="ekran-silo">
+          <a class="screen-shot" href="./assets/silo.webp" data-zoom="Silo takip tablosu"><img src="./assets/silo.webp" width="1740" height="755" loading="lazy" alt="Üç örnek silo için malzeme, şişirme çevrimi, durum ve miktar alanları"></a>
+          <figcaption><span><strong>Silo takip tablosu</strong> Operatör dolum, dinlenme ve üretime gönderim durumlarını ayırt eder.</span><a href="./assets/silo.webp" data-zoom="Silo takip tablosu">Büyüt</a></figcaption>
+        </figure>
+        <figure class="screen-panel" id="ekran-yonetim">
+          <a class="screen-shot" href="./assets/yonetim.webp" data-zoom="Üretim ve stok kontrolü"><img src="./assets/yonetim.webp" width="1740" height="711" loading="lazy" alt="Örnek dönem için bekleyen işler, hammadde stok riski, kesim firesi ve kayıtlı duruş"></a>
+          <figcaption><span><strong>Üretim ve stok kontrolü</strong> Güncel stok riski ve bekleyen işler, dönemin fire ve duruş kayıtlarıyla birlikte görülür.</span><a href="./assets/yonetim.webp" data-zoom="Üretim ve stok kontrolü">Büyüt</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="resources wrap" id="kaynaklar" aria-labelledby="resources-title">
+      <div class="resource-intro"><p class="kicker">Kaynaklar</p><h2 id="resources-title">ROTA’yı ekibinizle paylaşın.</h2></div>
+      <div class="resource-list">
+        <a class="resource" href="./belgeler/rota-urun-ozeti.pdf" download><span class="resource-format">PDF</span><span><strong>Ürün özeti</strong><small>Üretim akışı, görevler ve pilot kapsamı · 2 sayfa</small></span><span class="link-cue">İndir</span></a>
+        <a class="resource" href="./sunum/"><span class="resource-format">WEB</span><span><strong>Kısa ürün sunumu</strong><small>Toplantıda adım adım gösterim · 5 slayt</small></span><span class="link-cue">Aç</span></a>
+      </div>
+    </section>
+    <section class="contact" id="iletisim" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div><p class="kicker">Demo görüşmesi</p><h2 id="contact-title">Sizin fabrikanızda<br>akış nasıl ilerliyor?</h2></div>
+        <div class="contact-copy"><p>ROTA’yı kendi üretim süreciniz üzerinden değerlendirmek için Bora Şenel’e yazın. Görüşmede takip etmek istediğiniz bir sipariş veya kalite senaryosuyla başlayabiliriz.</p>
+          <a class="btn btn-white" href="mailto:borasenel379@gmail.com?subject=ROTA%20demo%20g%C3%B6r%C3%BC%C5%9Fmesi">Demo için e-posta yaz</a>
+          <a class="contact-mail" href="mailto:borasenel379@gmail.com">borasenel379@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap"><span>ROTA · Raporlama, Operasyon, Takip, Analiz</span><a href="https://borasenel.me/">Bora Şenel’in portföyü</a></footer>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar"><h2 id="lightbox-title">Ekran görüntüsü</h2><form method="dialog"><button type="submit" class="btn btn-small" autofocus>Kapat</button></form></div>
+    <div class="lightbox-image"><img id="lightbox-image" alt=""></div>
+  </dialog>
+</body>
+</html>
