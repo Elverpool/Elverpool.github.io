@@ -1,7 +1,7 @@
 'use strict';
 
-// All sample records and images are local, read-only material.
-function mountTabs(id, attribute, label, orientation) {
+// The href remains a normal in-page link when JavaScript is unavailable.
+function mountTabs(id, attribute, label, orientation, { initial = 0, onSelect } = {}) {
   const list = document.getElementById(id);
   const links = Array.from(list.querySelectorAll('a'));
   const panels = links.map(link => document.getElementById(link.dataset[attribute]));
@@ -9,12 +9,13 @@ function mountTabs(id, attribute, label, orientation) {
   list.setAttribute('aria-label', label);
   list.setAttribute('aria-orientation', orientation);
 
-  function select(index, moveFocus = false) {
+  function select(index, moveFocus = false, source = 'visitor') {
     links.forEach((link, i) => {
       link.tabIndex = i === index ? 0 : -1;
       link.setAttribute('aria-selected', String(i === index));
       panels[i].hidden = i !== index;
     });
+    if (onSelect) onSelect(index, panels[index], source);
     if (moveFocus) links[index].focus();
   }
   links.forEach((link, index) => {
@@ -46,20 +47,79 @@ function mountTabs(id, attribute, label, orientation) {
       }
     });
   });
-  function selectFromHash() {
+  function selectFromHash(alignToRecord = false) {
     const target = panels.findIndex(panel => '#' + panel.id === location.hash);
-    if (target >= 0) select(target);
+    if (target < 0) return;
+    select(target, false, 'link');
+    if (alignToRecord) panels[target].scrollIntoView({ block: 'start' });
   }
-  select(0);
+  select(initial, false, 'initial');
   selectFromHash();
-  window.addEventListener('hashchange', selectFromHash);
+  window.addEventListener('hashchange', () => selectFromHash(true));
+  return { select, count: panels.length };
 }
 
-mountTabs('flow-choices', 'step', 'Örnek paketin kayıtları', 'vertical');
-mountTabs('twin-points', 'place', 'Örnek fabrika alanları', 'horizontal');
+const hero = document.getElementById('akis');
+const tour = document.getElementById('tour-toggle');
+const tourLabel = tour.querySelector('span');
+const tourStatus = document.getElementById('tour-status');
+let timer = null;
+let currentStage = 1;
+let hasPaused = false;
+const stageDelay = 3600;
+
+function stopTour(resumeFromHere = false) {
+  window.clearTimeout(timer);
+  timer = null;
+  hasPaused = resumeFromHere;
+  tour.setAttribute('aria-pressed', 'false');
+  tourLabel.textContent = resumeFromHere ? 'Devam et' : 'Akışı oynat';
+}
+
+const flow = mountTabs('flow-choices', 'step', 'Örnek bloğun üretim aşamaları', 'horizontal', {
+  initial: 1,
+  onSelect(index, panel, source) {
+    currentStage = index;
+    if (source !== 'tour') stopTour();
+    tourStatus.textContent = source === 'tour' ? panel.querySelector('h2').textContent : '';
+  }
+});
+
+function playNext() {
+  flow.select(currentStage + 1, false, 'tour');
+  if (currentStage === flow.count - 1) {
+    stopTour();
+    return;
+  }
+  timer = window.setTimeout(playNext, stageDelay);
+}
+
+tour.hidden = false;
+tour.addEventListener('click', () => {
+  if (timer !== null) {
+    return stopTour(true);
+  }
+  if (!hasPaused || currentStage === flow.count - 1) flow.select(0, false, 'tour');
+  hasPaused = false;
+  tour.setAttribute('aria-pressed', 'true');
+  tourLabel.textContent = 'Duraklat';
+  timer = window.setTimeout(playNext, stageDelay);
+});
+function pauseIfPlaying() { if (timer !== null) stopTour(true); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pauseIfPlaying(); });
+window.addEventListener('pagehide', pauseIfPlaying);
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pauseIfPlaying(); });
+  visibility.observe(hero);
+}
+
+const twin = document.querySelector('.twin-layout');
+mountTabs('twin-points', 'place', 'Örnek fabrika alanları', 'horizontal', {
+  onSelect(index, panel) { twin.dataset.place = panel.id; }
+});
 mountTabs('screen-tabs', 'screen', 'ROTA uygulama ekranları', 'horizontal');
 
-const mobile = window.matchMedia('(max-width: 680px)');
+const mobile = window.matchMedia('(max-width: 720px)');
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('site-nav');
 function closeMenu() {
@@ -71,13 +131,36 @@ function configureMenu() {
   menu.hidden = !mobile.matches;
   closeMenu();
 }
+
+const sections = Array.from(navigation.querySelectorAll('a[href^="#"]'), link => ({
+  link, section: document.getElementById(link.hash.slice(1))
+}));
+const mast = document.querySelector('.mast');
+let scrollFrame = 0;
+function markCurrentSection() {
+  scrollFrame = 0;
+  const readingLine = mast.offsetHeight + window.innerHeight * .18;
+  for (const { link, section } of sections) {
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= readingLine && rect.bottom > readingLine) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function queueSectionMark() {
+  if (!scrollFrame) scrollFrame = window.requestAnimationFrame(markCurrentSection);
+}
+window.addEventListener('scroll', queueSectionMark, { passive: true });
+window.addEventListener('resize', queueSectionMark);
+window.addEventListener('pageshow', queueSectionMark);
+queueSectionMark();
+
 menu.addEventListener('click', () => {
   if (menu.getAttribute('aria-expanded') === 'true') return closeMenu();
   menu.setAttribute('aria-expanded', 'true');
   menu.textContent = 'Kapat';
   navigation.classList.add('open');
 });
-document.querySelector('.mast').addEventListener('click', event => {
+mast.addEventListener('click', event => {
   if (event.target.closest('a')) closeMenu();
 });
 document.addEventListener('keydown', event => {
