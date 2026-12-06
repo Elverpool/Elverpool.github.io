@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c2340">
+  <title>Bu paket hangi silodan geldi? | ROTA paket izleme demosu</title>
+  <meta name="description" content="Örnek bir EPS paketini etiketinden kaynak bloğuna ve hammadde partisine kadar izleyin. Aynı partiden çıkan diğer paketlerin nerede olduğunu görün.">
+  <link rel="canonical" href="https://borasenel.me/rota/paket/">
+  <link rel="icon" href="../assets/ikon.png" type="image/png">
+  <link rel="stylesheet" href="../rota.css?v=613c5d19">
+  <link rel="stylesheet" href="./paket.css">
+  <script defer src="./paket.js"></script>
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header class="mast">
+    <div class="wrap trace-header"><a class="brand" href="../" aria-label="ROTA ana sayfa"><img src="../assets/rota.png" width="370" height="89" alt="ROTA"></a><a href="../#paket-demosu">Ürün sayfasına dön</a></div>
+  </header>
+  <main id="icerik" class="trace wrap">
+    <header class="trace-intro">
+      <p class="eyebrow">Paket izleme demosu · Kurgusal kayıtlar</p>
+      <h1>Bu paket hangi silodan geldi?</h1>
+      <p>Bir müşteri, teslim aldığı paketteki levhaların yoğunluğunun farklı olduğunu bildirdi. Etiketten başlayıp kalite ekibinin başka hangi paketleri incelemesi gerektiğini bulun.</p>
+    </header>
+
+    <div class="trace-work">
+      <nav class="trace-index" aria-label="İzleme adımları">
+        <a href="#paket"><span aria-hidden="true">01</span>Paket etiketi</a>
+        <a href="#blok"><span aria-hidden="true">02</span>Kaynak blok</a>
+        <a href="#parti"><span aria-hidden="true">03</span>Silo ve parti</a>
+        <a href="#diger-paketler"><span aria-hidden="true">04</span>Diğer paketler</a>
+      </nav>
+      <div class="trace-records">
+        <section id="paket" class="trace-sheet" aria-labelledby="paket-baslik">
+          <header class="sheet-head"><p class="kicker">Paket etiketi</p><h2 id="paket-baslik" tabindex="-1">Müşterinin paketi</h2></header>
+          <div class="sheet-body">
+            <dl class="sheet-fields">
+              <div><dt>Paket kodu</dt><dd class="serial">BLK_29JNSGU-P0001</dd></div>
+              <div><dt>İçerik</dt><dd>20 EPS levha</dd></div>
+              <div><dt>Teslim yeri</dt><dd>Örnek Depo A</dd></div>
+              <div><dt>Sevk kaydı</dt><dd class="serial">SEVK-DEMO-04</dd></div>
+            </dl>
+            <img class="sheet-art" src="../assets/cizim-paket.webp?v=79c0c421" width="1080" height="640" alt="Üzerinde QR etiketi bulunan bantlı levha paketi">
+          </div>
+          <footer class="sheet-foot"><p>Etiket bu pakete ait. Kesimde hangi bloğun kullanıldığı paket kaydında saklı.</p><a class="btn" href="#blok">Kaynak bloğu bul <span aria-hidden="true">→</span></a></footer>
+        </section>
+
+        <section id="blok" class="trace-sheet" aria-labelledby="blok-baslik">
+          <header class="sheet-head"><p class="kicker">Kaynak blok</p><h2 id="blok-baslik" tabindex="-1">Sahada 101 numaralı blok</h2></header>
+          <div class="sheet-body">
+            <dl class="sheet-fields">
+              <div><dt>Kalıcı blok kodu</dt><dd class="serial">BLK_29JNSGU</dd></div>
+              <div><dt>Sağlam çıktı</dt><dd>100 levha</dd></div>
+              <div><dt>Kesim firesi</dt><dd>2 levha</dd></div>
+              <div><dt>Paketlenen</dt><dd>5 paket × 20 levha</dd></div>
+            </dl>
+            <img class="sheet-art" src="../assets/cizim-blok.webp?v=99641796" width="1080" height="640" alt="Üzerine 101 saha numarası yazılmış örnek EPS blok" loading="lazy">
+          </div>
+          <footer class="sheet-foot"><p>Müşterinin paketi bu beş paketten biri. Bloklama kaydı kullanılan siloyu gösterir.</p><a class="btn" href="#parti">Kaynak siloyu bul <span aria-hidden="true">→</span></a></footer>
+        </section>
+
+        <section id="parti" class="trace-sheet" aria-labelledby="parti-baslik">
+          <header class="sheet-head"><p class="kicker">Silo ve hammadde partisi</p><h2 id="parti-baslik" tabindex="-1">Silo 03</h2></header>
+          <div class="sheet-body">
+            <dl class="sheet-fields">
+              <div><dt>Hammadde partisi</dt><dd class="serial">LOT-DEMO-07</dd></div>
+              <div><dt>Bu partiden üretilen bloklar</dt><dd>101 ve 102</dd></div>
+              <div><dt>Blok 101’den çıkan</dt><dd>5 paket</dd></div>
+              <div><dt>Blok 102’den çıkan</dt><dd>3 paket</dd></div>
+            </dl>
+            <img class="sheet-art" src="../assets/cizim-silo.webp?v=bee85e3f" width="1080" height="640" alt="Kaynak malzemenin dinlendirildiği 03 numaralı silo" loading="lazy">
+          </div>
+          <footer class="sheet-foot"><p>Aynı parti iki blokta kullanılmış. Müşterinin paketiyle birlikte toplam sekiz paketin kaydı var.</p><a class="btn" href="#diger-paketler">Diğer paketleri bul <span aria-hidden="true">→</span></a></footer>
+        </section>
+
+        <section id="diger-paketler" class="trace-sheet" aria-labelledby="diger-baslik">
+          <header class="sheet-head"><p class="kicker">LOT-DEMO-07 · İzleme sonucu</p><h2 id="diger-baslik" tabindex="-1">Aynı partiden 7 paket daha</h2>
+            <p>Kalite ekibi depodaki paketleri yerinde, sevke ayrılanları yüklemeden önce kontrol edebilir. Teslim edilmiş diğer paket için sevk kaydından teslim yerine ulaşabilir.</p>
+          </header>
+          <div class="ledger-filter" hidden>
+            <label for="durum">Sevk durumu</label>
+            <select id="durum"><option value="">Tümü</option><option value="teslim">Teslim edildi</option><option value="ayrildi">Sevke ayrıldı</option><option value="depoda">Depoda</option></select>
+            <output for="durum" id="sonuc-sayisi" aria-live="polite">7 paket</output>
+          </div>
+          <table class="ledger">
+            <caption class="sr-only">İlk paket dışında aynı hammadde partisinden üretilen paketler ve son kayıtları</caption>
+            <thead><tr><th scope="col">Paket / kaynak blok</th><th scope="col">Durum / son kayıt</th></tr></thead>
+            <tbody>
+              <tr data-status="teslim"><th scope="row"><code>BLK_29JNSGU-P0002</code><small>Blok 101</small></th><td>Teslim edildi<small>Örnek Depo A · SEVK-DEMO-04</small></td></tr>
+              <tr data-status="depoda"><th scope="row"><code>BLK_29JNSGU-P0003</code><small>Blok 101</small></th><td>Depoda<small>Paketleme alanı</small></td></tr>
+              <tr data-status="depoda"><th scope="row"><code>BLK_29JNSGU-P0004</code><small>Blok 101</small></th><td>Depoda<small>Paketleme alanı</small></td></tr>
+              <tr data-status="depoda"><th scope="row"><code>BLK_29JNSGU-P0005</code><small>Blok 101</small></th><td>Depoda<small>Paketleme alanı</small></td></tr>
+              <tr data-status="ayrildi"><th scope="row"><code>BLK_DEMO102-P0001</code><small>Blok 102</small></th><td>Sevke ayrıldı<small>SEVK-DEMO-05</small></td></tr>
+              <tr data-status="ayrildi"><th scope="row"><code>BLK_DEMO102-P0002</code><small>Blok 102</small></th><td>Sevke ayrıldı<small>SEVK-DEMO-05</small></td></tr>
+              <tr data-status="depoda"><th scope="row"><code>BLK_DEMO102-P0003</code><small>Blok 102</small></th><td>Depoda<small>Paketleme alanı</small></td></tr>
+            </tbody>
+          </table>
+          <footer class="sheet-foot result-foot"><a href="#paket">İlk pakete dön</a><a href="../belgeler/ornek-vardiya-raporu.pdf" download>Örnek vardiya raporunu indir <span aria-hidden="true">↓</span></a></footer>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

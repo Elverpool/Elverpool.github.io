@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/ikon.png" type="image/png">
   <link rel="preload" as="font" href="./assets/barlow-condensed-semibold.ttf" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./rota.css?v=47ce77f1">
+  <link rel="stylesheet" href="./rota.css?v=613c5d19">
   <script src="./rota.js" defer></script>
 </head>
 <body id="bas">
@@ -41,7 +41,7 @@
         <p class="eyebrow">EPS fabrikaları için üretim yazılımı</p>
         <h1 id="hero-title">Bir bloğun <br>üretim kaydı<span class="end-dot">.</span></h1>
         <p class="intro-lead">Sahada bu bloğun üzerinde <strong>101</strong> yazar. ROTA’da o numaradan kaynak siloya, kesilen levhalara ve paketlerin teslim edildiği müşteriye ulaşılır.</p>
-        <a class="inline-link" href="#ekranlar">Uygulama ekranlarına bak <span aria-hidden="true">↘</span></a>
+        <div class="hero-links"><a class="inline-link" href="#paket-demosu">Paket izlemeyi dene <span aria-hidden="true">↘</span></a><a href="#ekranlar">Uygulama ekranlarına bak</a></div>
       </div>
 
       <div class="record-desk" id="uretim-kaydi">
@@ -100,6 +100,19 @@
         <button type="button" class="tour" id="tour-toggle" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Akışı oynat</span></button>
         <span id="tour-status" class="sr-only" aria-live="polite"></span>
       </div>
+    </section>
+
+    <section class="packet-invite wrap" id="paket-demosu" aria-labelledby="demo-title">
+      <div class="packet-question">
+        <p class="eyebrow">Paket izleme demosu</p>
+        <h2 id="demo-title">Bu paket hangi silodan geldi?</h2>
+        <p>Bir müşteri levhaların yoğunluğunu sorguluyor. Örnek etiketi açın, kaynak bloğu bulun ve aynı hammadde partisinden çıkan diğer paketlerin nereye gittiğini görün.</p>
+        <a class="btn" href="./paket/">Örnek paketi aç <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="package-ticket">
+        <figcaption><p class="kicker">Örnek paket etiketi</p><strong>EPS levha</strong><span>20 levha · Blok 101</span><code>BLK_29JNSGU-P0001</code></figcaption>
+        <a href="./paket/" aria-label="Örnek paketi QR bağlantısından aç"><img src="./assets/paket-demo-qr.png" width="444" height="444" loading="lazy" alt=""><span>Telefonla okut</span></a>
+      </figure>
     </section>
 
     <section class="twin" id="dijital-ikiz" aria-labelledby="twin-title">
@@ -240,7 +253,8 @@
     </section>
 
     <section class="decisions wrap" id="performans" aria-labelledby="decisions-title">
-      <div><p class="eyebrow">Kalite ve yönetim</p><h2 id="decisions-title">Vardiya bittiğinde</h2><p class="section-copy">Saha kaydı, bir kalite kararının gerekçesini bulmak ya da bir kaybın maliyetini hesaplamak için yeniden açılabilir.</p></div>
+      <div><p class="eyebrow">Kalite ve yönetim</p><h2 id="decisions-title">Vardiya bittiğinde</h2><p class="section-copy">Örnek kesim vardiyasında 600 levha hedeflendi, 560 sağlam levha çıktı. Ekip 30 dakikalık duruşu ve 12 levhalık fireyi nedenleriyle kaydetti.</p>
+        <a class="inline-link" href="./belgeler/ornek-vardiya-raporu.pdf" download>Vardiya raporunu indir <span aria-hidden="true">↓</span></a></div>
       <div class="decision-list">
         <details open><summary>Bu bloğu kim serbest bıraktı?</summary><p>Kalite sorumlusu şüpheli bloğu beklemeye alır. Karar değiştiğinde gerekçesi, işlem zamanı ve kararı veren kişi denetim geçmişinde görünür.</p></details>
         <details><summary>Kesim hedefi neden kaçtı?</summary><p>Vardiya ve makine raporlarında (PAB) duruş süresini ve fire nedenini inceleyin. Toplam ekipman etkinliği (OEE), makinenin kullanılabildiği süreyi, üretim hızını ve sağlam ürün oranını birlikte değerlendirir.</p></details>
@@ -251,6 +265,7 @@
     <section class="resources wrap" id="kaynaklar" aria-labelledby="resources-title">
       <h2 id="resources-title">Kaynaklar</h2>
       <div class="resource-list">
+        <a href="./belgeler/ornek-vardiya-raporu.pdf" download class="resource"><strong>Örnek vardiya raporu</strong><span>PDF · 1 sayfa <i aria-hidden="true">↓</i></span></a>
         <a href="./sunum/" class="resource"><strong>Kısa ürün sunumu</strong><span>7 slayt <i aria-hidden="true">↗</i></span></a>
         <a href="./belgeler/rota-urun-ozeti.pdf" download class="resource"><strong>Ürün özeti</strong><span>PDF · 3 sayfa <i aria-hidden="true">↓</i></span></a>
       </div>
